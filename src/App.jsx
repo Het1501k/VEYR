@@ -1,4 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, {
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+} from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -14,68 +20,101 @@ import Cursor from './components/Cursor'
 import Loader from './components/Loader'
 import ScrollToTop from './components/ScrollToTop'
 
-import Home from './pages/Home'
-import Collection from './pages/Collection'
-import Lookbook from './pages/Lookbook'
-import Shop from './pages/Shop'
 
-import Privacy from './pages/Privacy'
-import Terms from './pages/Terms'
-import Shipping from './pages/Shipping'
-import Contact from './pages/Contact'
+/* =========================================================
+   LAZY LOAD PAGES
+   Each page gets its own JS chunk.
+   It will NOT be downloaded until the route is visited.
+========================================================= */
 
+const Home = lazy(() => import('./pages/Home'))
+const Shop = lazy(() => import('./pages/Shop'))
+const Collection = lazy(() => import('./pages/Collection'))
+const Lookbook = lazy(() => import('./pages/Lookbook'))
+
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
+const Shipping = lazy(() => import('./pages/Shipping'))
+const Contact = lazy(() => import('./pages/Contact'))
+
+
+/* =========================================================
+   PAGE LOADING FALLBACK
+========================================================= */
+
+const PageLoader = () => {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center bg-[#e9e5dc] text-[#171817]">
+      <div className="flex flex-col items-center gap-5">
+
+        <div className="h-px w-20 overflow-hidden bg-[#171817]/10">
+          <div className="h-full w-1/2 animate-pulse bg-[#171817]" />
+        </div>
+
+        <span className="text-[8px] uppercase tracking-[0.35em] opacity-40">
+          Loading
+        </span>
+
+      </div>
+    </div>
+  )
+}
+
+
+/* =========================================================
+   APP CONTENT
+========================================================= */
 
 function AppContent() {
   const location = useLocation()
   const [loading, setLoading] = useState(true)
 
-  /* =====================================================
-     INITIAL LOADER
-  ===================================================== */
+  /* -------------------------------------------------------
+     Initial site loader
+  ------------------------------------------------------- */
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false)
-    }, 1500)
+    }, 1200)
 
     return () => clearTimeout(timer)
   }, [])
 
 
-  /* =====================================================
-     ROUTE CHANGE ANIMATIONS
-  ===================================================== */
+  /* -------------------------------------------------------
+     Route animation reset
+  ------------------------------------------------------- */
 
   useEffect(() => {
     const timeout = setTimeout(() => {
+
       document
         .querySelectorAll('.clip-text, .reveal')
         .forEach((element) => {
 
           element.classList.remove('visible')
 
-          setTimeout(() => {
+          requestAnimationFrame(() => {
             element.classList.add('visible')
-          }, 100)
+          })
+
         })
-    }, 300)
+
+    }, 50)
 
     return () => clearTimeout(timeout)
-  }, [location])
+  }, [location.pathname])
 
 
-  /* =====================================================
-     LOADER
-  ===================================================== */
+  /* -------------------------------------------------------
+     Initial loader
+  ------------------------------------------------------- */
 
   if (loading) {
     return <Loader />
   }
 
-
-  /* =====================================================
-     APP
-  ===================================================== */
 
   return (
     <>
@@ -83,56 +122,60 @@ function AppContent() {
 
       <Navbar />
 
-      <main className="flex-grow pt-20">
+      <main className="min-h-screen">
 
-        <Routes>
+        <Suspense fallback={<PageLoader />}>
 
-          {/* HOME */}
-          <Route
-            path="/"
-            element={<Home />}
-          />
+          <Routes>
 
-          {/* SHOP */}
-          <Route
-            path="/shop"
-            element={<Shop />}
-          />
+            {/* HOME */}
+            <Route
+              path="/"
+              element={<Home />}
+            />
 
-          {/* COLLECTION */}
-          <Route
-            path="/collection"
-            element={<Collection />}
-          />
+            {/* SHOP */}
+            <Route
+              path="/shop"
+              element={<Shop />}
+            />
 
-          {/* LOOKBOOK */}
-          <Route
-            path="/lookbook"
-            element={<Lookbook />}
-          />
+            {/* COLLECTION */}
+            <Route
+              path="/collection"
+              element={<Collection />}
+            />
 
-          {/* FOOTER PAGES */}
-          <Route
-            path="/privacy"
-            element={<Privacy />}
-          />
+            {/* LOOKBOOK */}
+            <Route
+              path="/lookbook"
+              element={<Lookbook />}
+            />
 
-          <Route
-            path="/terms"
-            element={<Terms />}
-          />
+            {/* FOOTER PAGES */}
+            <Route
+              path="/privacy"
+              element={<Privacy />}
+            />
 
-          <Route
-            path="/shipping"
-            element={<Shipping />}
-          />
+            <Route
+              path="/terms"
+              element={<Terms />}
+            />
 
-          <Route
-            path="/contact"
-            element={<Contact />}
-          />
+            <Route
+              path="/shipping"
+              element={<Shipping />}
+            />
 
-        </Routes>
+            <Route
+              path="/contact"
+              element={<Contact />}
+            />
+
+          </Routes>
+
+        </Suspense>
 
       </main>
 
@@ -143,15 +186,13 @@ function AppContent() {
 
 
 /* =========================================================
-   ROOT APP
+   ROOT
 ========================================================= */
 
 function App() {
   return (
     <BrowserRouter>
 
-      {/* Automatically returns to top
-          whenever the route changes */}
       <ScrollToTop />
 
       <AppContent />
@@ -159,6 +200,5 @@ function App() {
     </BrowserRouter>
   )
 }
-
 
 export default App

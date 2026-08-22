@@ -11,6 +11,8 @@ const products = [
     image:
       'https://www.daniela-haushaelter.com/wp-content/uploads/portfolio-daniela-haushaelter-produktfotografie-samo-shoes-02.jpg',
     aspect: 'aspect-[4/3]',
+    loading="lazy",
+  decoding="async",
   },
 
   {
@@ -21,6 +23,8 @@ const products = [
     image:
       'https://www.closurelondon.com/cdn/shop/files/Layer69_1024x1024.jpg?v=1720171894',
     aspect: 'aspect-square',
+    loading="lazy",
+  decoding="async",
   },
 
   {
@@ -31,6 +35,9 @@ const products = [
     image:
       'https://www.createbioproduct.com/assets/demo-product-CpMjLqVw.jpg',
     aspect: 'aspect-square',
+    loading="lazy",
+  decoding="async",
+
   },
 
  {
@@ -41,6 +48,8 @@ const products = [
   image:
     'https://www.reise.com.br/cdn/shop/files/Tenis_Casual_All_Black_RS6_Principal_800x.jpg?v=1770128829',
   aspect: 'aspect-[4/5]',
+  loading="lazy",
+  decoding="async",
 },
 ]
 

@@ -13,18 +13,28 @@ import { motion } from 'framer-motion'
 const images = {
   hero:
     'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=2400&q=90',
+    loading="lazy",
+  decoding="async",
 
   productOne:
     'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=2200&q=90',
+    loading="lazy",
+  decoding="async",
 
   productTwo:
     'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=2200&q=90',
+    loading="lazy",
+  decoding="async",
 
   productThree:
     'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=2200&q=90',
+    loading="lazy",
+  decoding="async",
 
   detail:
     'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=2200&q=90',
+    loading="lazy",
+  decoding="async",
 }
 
 /*

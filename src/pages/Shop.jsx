@@ -13,6 +13,8 @@ const products = [
       'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=2200&q=90',
     aspect: 'aspect-[4/3]',
     featured: true,
+    loading="lazy",
+  decoding="async",
   },
   {
     id: 2,
@@ -22,6 +24,8 @@ const products = [
     image:
       'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=2200&q=90',
     aspect: 'aspect-square',
+    loading="lazy",
+  decoding="async",
   },
   {
     id: 3,
@@ -31,6 +35,8 @@ const products = [
     image:
       'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=2200&q=90',
     aspect: 'aspect-square',
+    loading="lazy",
+  decoding="async",
   },
   {
     id: 4,
@@ -40,6 +46,8 @@ const products = [
     image:
       'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=2200&q=90',
     aspect: 'aspect-[4/5]',
+    loading="lazy",
+  decoding="async",
   },
 ]
 
