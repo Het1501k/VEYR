@@ -3,53 +3,57 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 
+
+/* =========================================================
+   VEYR PRODUCTS
+========================================================= */
+
 const products = [
   {
     id: 1,
     name: 'Auren Runner 001',
     category: 'Running',
     price: '€420',
-    image:
-      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=2200&q=90',
-    aspect: 'aspect-[4/3]',
-    featured: true,
-    loading="lazy",
-  decoding="async",
+    image: '/veyr-shoes-1.png',
   },
+
   {
     id: 2,
     name: 'Auren Detail',
     category: 'Lifestyle',
     price: '€280',
-    image:
-      'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=2200&q=90',
-    aspect: 'aspect-square',
-    loading="lazy",
-  decoding="async",
+    image: '/veyr-shoes-2.png',
   },
+
   {
     id: 3,
     name: 'Kinetic Low',
     category: 'Low',
     price: '€350',
-    image:
-      'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=2200&q=90',
-    aspect: 'aspect-square',
-    loading="lazy",
-  decoding="async",
+    image: '/veyr-shoes-3.png',
   },
+
   {
     id: 4,
     name: 'Strata High',
     category: 'High',
     price: '€480',
-    image:
-      'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=2200&q=90',
-    aspect: 'aspect-[4/5]',
-    loading="lazy",
-  decoding="async",
+    image: '/veyr-shoes-4.png',
+  },
+
+  {
+    id: 5,
+    name: 'VEYR Form 005',
+    category: 'Lifestyle',
+    price: '€390',
+    image: '/veyr-shoes-5.png',
   },
 ]
+
+
+/* =========================================================
+   CATEGORIES
+========================================================= */
 
 const categories = [
   'All',
@@ -59,20 +63,34 @@ const categories = [
   'High',
 ]
 
-const Shop = () => {
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [sort, setSort] = useState('Featured')
-  const [menuOpen, setMenuOpen] = useState(false)
 
-  const [addedProduct, setAddedProduct] = useState(null)
+/* =========================================================
+   SHOP
+========================================================= */
+
+const Shop = () => {
+
+  const [activeCategory, setActiveCategory] =
+    useState('All')
+
+  const [sort, setSort] =
+    useState('Featured')
+
+  const [menuOpen, setMenuOpen] =
+    useState(false)
+
+  const [addedProduct, setAddedProduct] =
+    useState(null)
 
   const { addToCart } = useCart()
 
-  // =====================================================
-  // FILTER + SORT
-  // =====================================================
+
+  /* =======================================================
+     FILTER + SORT
+  ======================================================= */
 
   const filteredProducts = useMemo(() => {
+
     let result =
       activeCategory === 'All'
         ? [...products]
@@ -81,30 +99,55 @@ const Shop = () => {
               product.category === activeCategory
           )
 
+
     if (sort === 'Price: Low') {
+
       result.sort(
         (a, b) =>
-          parseInt(a.price.replace('€', ''), 10) -
-          parseInt(b.price.replace('€', ''), 10)
+          parseInt(
+            a.price.replace('€', ''),
+            10
+          ) -
+          parseInt(
+            b.price.replace('€', ''),
+            10
+          )
       )
+
     }
+
 
     if (sort === 'Price: High') {
+
       result.sort(
         (a, b) =>
-          parseInt(b.price.replace('€', ''), 10) -
-          parseInt(a.price.replace('€', ''), 10)
+          parseInt(
+            b.price.replace('€', ''),
+            10
+          ) -
+          parseInt(
+            a.price.replace('€', ''),
+            10
+          )
       )
+
     }
 
+
     return result
+
   }, [activeCategory, sort])
 
-  // =====================================================
-  // ADD TO CART
-  // =====================================================
 
-  const handleAddToCart = (event, product) => {
+  /* =======================================================
+     ADD TO CART
+  ======================================================= */
+
+  const handleAddToCart = (
+    event,
+    product
+  ) => {
+
     event.preventDefault()
     event.stopPropagation()
 
@@ -117,27 +160,42 @@ const Shop = () => {
     }, 1800)
   }
 
+
   return (
-    <main className="min-h-screen bg-[#e9e5dc] text-[#171817]">
+
+    <main
+      className="
+        min-h-screen
+        bg-[#e9e5dc]
+        text-[#171817]
+      "
+    >
 
       {/* =====================================================
           SHOP HERO
       ===================================================== */}
 
-      <section className="
-        relative
-        overflow-hidden
-        bg-[#171817]
-        px-6
-        pb-24
-        pt-36
-        text-[#e9e5dc]
-        md:px-12
-        md:pb-32
-        lg:px-20
-      ">
+      <section
+        className="
+          relative
+          overflow-hidden
+          bg-[#171817]
+          px-6
+          pb-24
+          pt-36
+          text-[#e9e5dc]
+          md:px-12
+          md:pb-32
+          lg:px-20
+        "
+      >
 
-        <div className="mx-auto max-w-[1600px]">
+        <div
+          className="
+            mx-auto
+            max-w-[1600px]
+          "
+        >
 
           {/* TOP META */}
 
@@ -168,23 +226,28 @@ const Shop = () => {
               text-white/40
             "
           >
+
             <span>
               VEYR / Shop
             </span>
 
             <span>
-              SS26 / 04 Objects
+              SS26 / 05 Objects
             </span>
+
           </motion.div>
+
 
           {/* HERO CONTENT */}
 
-          <div className="
-            grid
-            items-end
-            gap-12
-            lg:grid-cols-12
-          ">
+          <div
+            className="
+              grid
+              items-end
+              gap-12
+              lg:grid-cols-12
+            "
+          >
 
             <motion.h1
               initial={{
@@ -206,23 +269,27 @@ const Shop = () => {
                 uppercase
                 leading-[0.76]
                 tracking-[-0.08em]
-                lg:col-span-8
                 md:text-[12vw]
+                lg:col-span-8
                 lg:text-[10vw]
               "
             >
+
               Shop
 
               <br />
 
-              <span className="
-                ml-[8vw]
-                text-white/30
-              ">
+              <span
+                className="
+                  ml-[8vw]
+                  text-white/30
+                "
+              >
                 VEYR.
               </span>
 
             </motion.h1>
+
 
             <motion.p
               initial={{
@@ -246,75 +313,89 @@ const Shop = () => {
                 lg:pb-3
               "
             >
+
               Technical footwear designed for movement,
               architecture and the everyday city.
               Each object is considered down to its
               smallest detail.
+
             </motion.p>
 
           </div>
 
         </div>
 
+
         {/* LARGE BACKGROUND LETTER */}
 
-        <div className="
-          pointer-events-none
-          absolute
-          -bottom-24
-          right-0
-          text-[35vw]
-          font-medium
-          leading-none
-          tracking-[-0.1em]
-          text-white/[0.025]
-        ">
+        <div
+          className="
+            pointer-events-none
+            absolute
+            -bottom-24
+            right-0
+            text-[35vw]
+            font-medium
+            leading-none
+            tracking-[-0.1em]
+            text-white/[0.025]
+          "
+        >
           V
         </div>
 
       </section>
 
+
       {/* =====================================================
           FILTER / SORT
       ===================================================== */}
 
-      <section className="
-        sticky
-        top-20
-        z-30
-        border-b
-        border-[#171817]/15
-        bg-[#e9e5dc]/90
-        backdrop-blur-xl
-      ">
+      <section
+        className="
+          sticky
+          top-20
+          z-30
+          border-b
+          border-[#171817]/15
+          bg-[#e9e5dc]/90
+          backdrop-blur-xl
+        "
+      >
 
-        <div className="
-          mx-auto
-          flex
-          max-w-[1600px]
-          items-center
-          justify-between
-          px-6
-          py-5
-          md:px-12
-          lg:px-20
-        ">
+        <div
+          className="
+            mx-auto
+            flex
+            max-w-[1600px]
+            items-center
+            justify-between
+            px-6
+            py-5
+            md:px-12
+            lg:px-20
+          "
+        >
 
           {/* CATEGORIES */}
 
-          <div className="
-            flex
-            gap-7
-            overflow-x-auto
-            [scrollbar-width:none]
-            [&::-webkit-scrollbar]:hidden
-          ">
+          <div
+            className="
+              flex
+              gap-7
+              overflow-x-auto
+              [scrollbar-width:none]
+              [&::-webkit-scrollbar]:hidden
+            "
+          >
 
             {categories.map((category) => {
+
               const active =
                 activeCategory === category
 
               return (
+
                 <button
                   key={category}
                   onClick={() =>
@@ -331,19 +412,28 @@ const Shop = () => {
                 >
 
                   <span
-                    className={`transition-colors duration-300 ${
-                      active
-                        ? 'text-[#171817]'
-                        : 'text-[#171817]/35 hover:text-[#171817]'
-                    }`}
+                    className={`
+                      transition-colors
+                      duration-300
+                      ${
+                        active
+                          ? 'text-[#171817]'
+                          : 'text-[#171817]/35 hover:text-[#171817]'
+                      }
+                    `}
                   >
                     {category}
                   </span>
+
 
                   <motion.span
                     initial={false}
                     animate={{
                       scaleX: active ? 1 : 0,
+                    }}
+                    transition={{
+                      duration: 0.35,
+                      ease: [0.16, 1, 0.3, 1],
                     }}
                     className="
                       absolute
@@ -357,18 +447,23 @@ const Shop = () => {
                   />
 
                 </button>
+
               )
+
             })}
 
           </div>
 
+
           {/* SORT */}
 
-          <div className="
-            relative
-            ml-6
-            shrink-0
-          ">
+          <div
+            className="
+              relative
+              ml-6
+              shrink-0
+            "
+          >
 
             <button
               onClick={() =>
@@ -384,6 +479,7 @@ const Shop = () => {
                 text-[#171817]/55
               "
             >
+
               Sort
 
               <motion.span
@@ -399,8 +495,11 @@ const Shop = () => {
 
             </button>
 
+
             <AnimatePresence>
+
               {menuOpen && (
+
                 <motion.div
                   initial={{
                     opacity: 0,
@@ -445,11 +544,22 @@ const Shop = () => {
                         setSort(option)
                         setMenuOpen(false)
                       }}
-                      className={`block w-full px-4 py-3 text-left text-[9px] uppercase tracking-[0.2em] transition-colors ${
-                        sort === option
-                          ? 'bg-[#171817] text-[#e9e5dc]'
-                          : 'hover:bg-[#171817]/5'
-                      }`}
+                      className={`
+                        block
+                        w-full
+                        px-4
+                        py-3
+                        text-left
+                        text-[9px]
+                        uppercase
+                        tracking-[0.2em]
+                        transition-colors
+                        ${
+                          sort === option
+                            ? 'bg-[#171817] text-[#e9e5dc]'
+                            : 'hover:bg-[#171817]/5'
+                        }
+                      `}
                     >
                       {option}
                     </button>
@@ -457,7 +567,9 @@ const Shop = () => {
                   ))}
 
                 </motion.div>
+
               )}
+
             </AnimatePresence>
 
           </div>
@@ -466,22 +578,27 @@ const Shop = () => {
 
       </section>
 
+
       {/* =====================================================
           PRODUCTS
       ===================================================== */}
 
-      <section className="
-        px-6
-        py-24
-        md:px-12
-        md:py-36
-        lg:px-20
-      ">
+      <section
+        className="
+          px-6
+          py-24
+          md:px-12
+          md:py-36
+          lg:px-20
+        "
+      >
 
-        <div className="
-          mx-auto
-          max-w-[1600px]
-        ">
+        <div
+          className="
+            mx-auto
+            max-w-[1600px]
+          "
+        >
 
           <AnimatePresence
             mode="wait"
@@ -516,9 +633,12 @@ const Shop = () => {
                     'md:col-span-4 md:mt-40',
                     'md:col-span-6',
                     'md:col-span-6 md:mt-24',
+                    'md:col-span-8 md:col-start-3',
                   ]
 
+
                   return (
+
                     <motion.article
                       key={product.id}
                       variants={{
@@ -542,167 +662,188 @@ const Shop = () => {
                           },
                         },
                       }}
-                      className={`group ${layouts[index % layouts.length]}`}
+                      className={`
+                        group
+                        ${layouts[index % layouts.length]}
+                      `}
                     >
 
-                      {/* PRODUCT */}
+                      {/* =================================================
+                          PRODUCT IMAGE
+                      ================================================= */}
 
-                      <div>
-
-                        {/* IMAGE */}
-
-                        <div className="
+                      <div
+                        className="
                           relative
+                          flex
+                          min-h-[430px]
+                          items-center
+                          justify-center
                           overflow-hidden
                           bg-[#d5d1c8]
-                        ">
+                          md:min-h-[580px]
+                        "
+                      >
 
-                          <motion.img
-                            src={product.image}
-                            alt={product.name}
-                            className={`
-                              w-full
-                              ${product.aspect}
-                              object-cover
-                            `}
+                        <motion.img
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          decoding="async"
+                          whileHover={{
+                            scale: 1.025,
+                          }}
+                          transition={{
+                            duration: 1,
+                            ease: [
+                              0.16,
+                              1,
+                              0.3,
+                              1,
+                            ],
+                          }}
+                          className="
+                            block
+                            max-h-[90%]
+                            max-w-[90%]
+                            object-contain
+                            object-center
+                          "
+                        />
+
+
+                        {/* =================================================
+                            HOVER OVERLAY
+                        ================================================= */}
+
+                        <motion.div
+                          initial={{
+                            opacity: 0,
+                          }}
+                          whileHover={{
+                            opacity: 1,
+                          }}
+                          transition={{
+                            duration: 0.3,
+                          }}
+                          className="
+                            absolute
+                            inset-0
+                            flex
+                            items-center
+                            justify-center
+                            bg-[#171817]/30
+                            backdrop-blur-[2px]
+                          "
+                        >
+
+                          {/* ADD TO CART */}
+
+                          <motion.button
                             whileHover={{
                               scale: 1.05,
                             }}
-                            transition={{
-                              duration: 1,
-                              ease: [
-                                0.16,
-                                1,
-                                0.3,
-                                1,
-                              ],
+                            whileTap={{
+                              scale: 0.95,
                             }}
-                          />
-
-                          {/* =================================================
-                              HOVER OVERLAY
-                          ================================================= */}
-
-                          <motion.div
-                            initial={{
-                              opacity: 0,
-                            }}
-                            whileHover={{
-                              opacity: 1,
-                            }}
-                            transition={{
-                              duration: 0.3,
-                            }}
+                            onClick={(event) =>
+                              handleAddToCart(
+                                event,
+                                product
+                              )
+                            }
                             className="
-                              absolute
-                              inset-0
+                              group/cart
                               flex
                               items-center
-                              justify-center
-                              bg-[#171817]/30
-                              backdrop-blur-[2px]
+                              gap-5
+                              border
+                              border-white/60
+                              bg-[#e9e5dc]
+                              px-7
+                              py-4
+                              text-[9px]
+                              uppercase
+                              tracking-[0.3em]
+                              text-[#171817]
+                              transition-all
+                              duration-300
+                              hover:border-[#d7e85b]
+                              hover:bg-[#d7e85b]
                             "
                           >
 
-                            {/* ADD TO CART */}
-
-                            <motion.button
-                              whileHover={{
-                                scale: 1.05,
-                              }}
-                              whileTap={{
-                                scale: 0.95,
-                              }}
-                              onClick={(event) =>
-                                handleAddToCart(
-                                  event,
-                                  product
-                                )
-                              }
-                              className="
-                                group/cart
-                                flex
-                                items-center
-                                gap-5
-                                border
-                                border-white/60
-                                bg-[#e9e5dc]
-                                px-7
-                                py-4
-                                text-[9px]
-                                uppercase
-                                tracking-[0.3em]
-                                text-[#171817]
-                                transition-all
-                                duration-300
-                                hover:border-[#d7e85b]
-                                hover:bg-[#d7e85b]
-                              "
+                            <AnimatePresence
+                              mode="wait"
                             >
 
-                              <AnimatePresence
-                                mode="wait"
-                              >
+                              {addedProduct ===
+                              product.id ? (
 
-                                {addedProduct ===
-                                product.id ? (
-                                  <motion.span
-                                    key="added"
-                                    initial={{
-                                      opacity: 0,
-                                      y: 5,
-                                    }}
-                                    animate={{
-                                      opacity: 1,
-                                      y: 0,
-                                    }}
-                                    exit={{
-                                      opacity: 0,
-                                      y: -5,
-                                    }}
-                                  >
-                                    Added to bag
-                                  </motion.span>
-                                ) : (
-                                  <motion.span
-                                    key="add"
-                                    initial={{
-                                      opacity: 0,
-                                      y: 5,
-                                    }}
-                                    animate={{
-                                      opacity: 1,
-                                      y: 0,
-                                    }}
-                                  >
-                                    Add to cart
-                                  </motion.span>
-                                )}
+                                <motion.span
+                                  key="added"
+                                  initial={{
+                                    opacity: 0,
+                                    y: 5,
+                                  }}
+                                  animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                  }}
+                                  exit={{
+                                    opacity: 0,
+                                    y: -5,
+                                  }}
+                                >
+                                  Added to bag
+                                </motion.span>
 
-                              </AnimatePresence>
+                              ) : (
 
-                              <motion.span
-                                animate={{
-                                  rotate:
-                                    addedProduct ===
-                                    product.id
-                                      ? 45
-                                      : 0,
-                                }}
-                                className="
-                                  text-sm
-                                "
-                              >
-                                +
-                              </motion.span>
+                                <motion.span
+                                  key="add"
+                                  initial={{
+                                    opacity: 0,
+                                    y: 5,
+                                  }}
+                                  animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                  }}
+                                >
+                                  Add to cart
+                                </motion.span>
 
-                            </motion.button>
+                              )}
 
-                          </motion.div>
+                            </AnimatePresence>
 
-                          {/* PRODUCT NUMBER */}
 
-                          <div className="
+                            <motion.span
+                              animate={{
+                                rotate:
+                                  addedProduct ===
+                                  product.id
+                                    ? 45
+                                    : 0,
+                              }}
+                              transition={{
+                                duration: 0.3,
+                              }}
+                              className="text-sm"
+                            >
+                              +
+                            </motion.span>
+
+                          </motion.button>
+
+                        </motion.div>
+
+
+                        {/* PRODUCT NUMBER */}
+
+                        <div
+                          className="
                             absolute
                             left-4
                             top-4
@@ -716,69 +857,80 @@ const Shop = () => {
                             tracking-[0.25em]
                             text-white
                             backdrop-blur-md
-                          ">
-                            0{product.id}
-                          </div>
-
-                        </div>
-
-                        {/* PRODUCT INFO */}
-
-                        <Link
-                          to="/collection"
-                          className="
-                            block
-                            mt-5
                           "
                         >
+                          {String(product.id).padStart(2, '0')}
+                        </div>
 
-                          <div className="
+                      </div>
+
+
+                      {/* =================================================
+                          PRODUCT INFO
+                      ================================================= */}
+
+                      <Link
+                        to="/collection"
+                        className="mt-5 block"
+                      >
+
+                        <div
+                          className="
                             flex
                             items-end
                             justify-between
                             border-b
                             border-[#171817]/20
                             pb-4
-                          ">
+                          "
+                        >
 
-                            <div>
+                          <div>
 
-                              <p className="
+                            <p
+                              className="
                                 mb-2
                                 text-[8px]
                                 uppercase
                                 tracking-[0.3em]
                                 text-[#171817]/35
-                              ">
-                                {product.category}
-                              </p>
+                              "
+                            >
+                              {product.category}
+                            </p>
 
-                              <h2 className="
+
+                            <h2
+                              className="
                                 text-sm
                                 font-medium
                                 uppercase
                                 tracking-[-0.02em]
-                              ">
-                                {product.name}
-                              </h2>
-
-                            </div>
-
-                            <span className="
-                              text-xs
-                              text-[#171817]/50
-                            ">
-                              {product.price}
-                            </span>
+                              "
+                            >
+                              {product.name}
+                            </h2>
 
                           </div>
 
-                        </Link>
 
-                      </div>
+                          <span
+                            className="
+                              text-xs
+                              text-[#171817]/50
+                            "
+                          >
+                            {product.price}
+                          </span>
+
+                        </div>
+
+                      </Link>
 
                     </motion.article>
+
                   )
+
                 }
               )}
 
@@ -786,9 +938,11 @@ const Shop = () => {
 
           </AnimatePresence>
 
+
           {/* EMPTY STATE */}
 
           {filteredProducts.length === 0 && (
+
             <motion.div
               initial={{
                 opacity: 0,
@@ -801,34 +955,42 @@ const Shop = () => {
                 text-center
               "
             >
-              <p className="
-                text-[9px]
-                uppercase
-                tracking-[0.3em]
-                text-[#171817]/40
-              ">
+
+              <p
+                className="
+                  text-[9px]
+                  uppercase
+                  tracking-[0.3em]
+                  text-[#171817]/40
+                "
+              >
                 No objects found
               </p>
+
             </motion.div>
+
           )}
 
         </div>
 
       </section>
 
+
       {/* =====================================================
           SHOP STATEMENT
       ===================================================== */}
 
-      <section className="
-        bg-[#171817]
-        px-6
-        py-32
-        text-[#e9e5dc]
-        md:px-12
-        md:py-48
-        lg:px-20
-      ">
+      <section
+        className="
+          bg-[#171817]
+          px-6
+          py-32
+          text-[#e9e5dc]
+          md:px-12
+          md:py-48
+          lg:px-20
+        "
+      >
 
         <motion.div
           initial={{
@@ -853,25 +1015,31 @@ const Shop = () => {
           "
         >
 
-          <p className="
-            mb-10
-            text-[9px]
-            uppercase
-            tracking-[0.35em]
-            text-[#d7e85b]
-          ">
+          <p
+            className="
+              mb-10
+              text-[9px]
+              uppercase
+              tracking-[0.35em]
+              text-[#d7e85b]
+            "
+          >
             VEYR philosophy
           </p>
 
-          <h2 className="
-            max-w-6xl
-            text-[11vw]
-            font-medium
-            uppercase
-            leading-[0.8]
-            tracking-[-0.07em]
-            md:text-[8vw]
-          ">
+
+          <h2
+            className="
+              max-w-6xl
+              text-[11vw]
+              font-medium
+              uppercase
+              leading-[0.8]
+              tracking-[-0.07em]
+              md:text-[8vw]
+            "
+          >
+
             Less
 
             <br />
@@ -886,18 +1054,23 @@ const Shop = () => {
 
           </h2>
 
-          <div className="
-            mt-16
-            flex
-            justify-end
-          ">
 
-            <p className="
-              max-w-md
-              text-sm
-              leading-7
-              text-white/40
-            ">
+          <div
+            className="
+              mt-16
+              flex
+              justify-end
+            "
+          >
+
+            <p
+              className="
+                max-w-md
+                text-sm
+                leading-7
+                text-white/40
+              "
+            >
               We believe objects should communicate
               through proportion, material and movement
               rather than unnecessary decoration.
@@ -909,6 +1082,7 @@ const Shop = () => {
 
       </section>
 
+
       {/* =====================================================
           ADDED TO BAG TOAST
       ===================================================== */}
@@ -916,6 +1090,7 @@ const Shop = () => {
       <AnimatePresence>
 
         {addedProduct && (
+
           <motion.div
             initial={{
               opacity: 0,
@@ -953,6 +1128,7 @@ const Shop = () => {
           >
             Added to your bag
           </motion.div>
+
         )}
 
       </AnimatePresence>

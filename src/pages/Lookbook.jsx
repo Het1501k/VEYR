@@ -7,36 +7,20 @@ import {
 } from 'framer-motion'
 
 /* =========================================================
-   UNSPLASH IMAGES
+   VEYR LOCAL LOOKBOOK IMAGES
 ========================================================= */
 
 const images = {
-  hero:
-    'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=2400&q=90',
-    loading="lazy",
-  decoding="async",
+  hero: '/veyr-model-1.png',
 
-  look01:
-    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=90',
-    loading="lazy",
-  decoding="async",
+  look01: '/veyr-model-2.png',
+  look02: '/veyr-model-3.png',
+  look03: '/veyr-model-4.png',
+  look04: '/veyr-model-5.png',
 
-  look02:
-    'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=90',loading="lazy",
-  decoding="async",
-
-  look03:
-    'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=90',loading="lazy",
-  decoding="async",
-
-  look04:
-    'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1800&q=90',loading="lazy",
-  decoding="async",
-
-  afterDark:
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=90',loading="lazy",
-  decoding="async",
+  afterDark: '/veyr-model-1.png',
 }
+
 
 /* =========================================================
    ANIMATIONS
@@ -59,10 +43,11 @@ const fadeUp = {
   },
 }
 
+
 const imageReveal = {
   hidden: {
     opacity: 0,
-    scale: 1.08,
+    scale: 1.04,
   },
 
   visible: {
@@ -76,56 +61,109 @@ const imageReveal = {
   },
 }
 
+
 /* =========================================================
-   IMAGE COMPONENT
+   EDITORIAL IMAGE
 ========================================================= */
 
 const EditorialImage = ({
   src,
   alt,
   className = '',
-  position = 'center',
+  imageClassName = '',
 }) => {
   return (
     <motion.div
       variants={imageReveal}
-      className={`group relative overflow-hidden bg-[#d5d1c8] ${className}`}
+      className={`
+        group
+        relative
+        flex
+        items-center
+        justify-center
+        overflow-hidden
+        bg-[#d5d1c8]
+        ${className}
+      `}
     >
+
+      {/* IMAGE */}
+
       <motion.img
         src={src}
         alt={alt}
         loading="lazy"
-        className={`h-full w-full object-cover ${position}`}
+        decoding="async"
+        className={`
+          block
+          h-full
+          w-full
+          object-contain
+          object-center
+          ${imageClassName}
+        `}
         whileHover={{
-          scale: 1.045,
+          scale: 1.02,
         }}
         transition={{
           duration: 1,
           ease: [0.16, 1, 0.3, 1],
         }}
-        onError={(event) => {
-          event.currentTarget.style.opacity = '0.15'
-        }}
       />
 
-      <div className="pointer-events-none absolute inset-0 bg-[#171817]/10 transition-opacity duration-700 group-hover:opacity-0" />
+      {/* SOFT OVERLAY */}
 
-      <div className="pointer-events-none absolute inset-5 border border-white/0 transition-all duration-700 group-hover:inset-7 group-hover:border-white/20" />
+      <div
+        className="
+          pointer-events-none
+          absolute
+          inset-0
+          bg-[#171817]/[0.04]
+          transition-opacity
+          duration-700
+          group-hover:opacity-0
+        "
+      />
+
+      {/* EDITORIAL FRAME */}
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          inset-5
+          border
+          border-white/0
+          transition-all
+          duration-700
+          group-hover:inset-7
+          group-hover:border-white/20
+        "
+      />
+
     </motion.div>
   )
 }
+
 
 /* =========================================================
    LOOKBOOK
 ========================================================= */
 
 const Lookbook = () => {
+
   const heroRef = useRef(null)
 
-  const { scrollYProgress } = useScroll({
+  const {
+    scrollYProgress,
+  } = useScroll({
     target: heroRef,
-    offset: ['start start', 'end start'],
+    offset: [
+      'start start',
+      'end start',
+    ],
   })
+
 
   const heroY = useTransform(
     scrollYProgress,
@@ -133,11 +171,13 @@ const Lookbook = () => {
     ['0%', '15%']
   )
 
+
   const heroScale = useTransform(
     scrollYProgress,
     [0, 1],
-    [1, 1.08]
+    [1, 1.05]
   )
+
 
   return (
     <main className="bg-[#e9e5dc] text-[#171817]">
@@ -148,8 +188,16 @@ const Lookbook = () => {
 
       <section
         ref={heroRef}
-        className="relative min-h-screen overflow-hidden bg-[#171817] text-[#e9e5dc]"
+        className="
+          relative
+          min-h-screen
+          overflow-hidden
+          bg-[#171817]
+          text-[#e9e5dc]
+        "
       >
+
+        {/* HERO IMAGE */}
 
         <motion.div
           style={{
@@ -158,16 +206,47 @@ const Lookbook = () => {
           }}
           className="absolute inset-0"
         >
+
           <img
             src={images.hero}
             alt="VEYR SS26 editorial"
-            className="h-full w-full object-cover object-center opacity-70"
+            fetchPriority="high"
+            decoding="async"
+            className="
+              h-full
+              w-full
+              object-cover
+              object-center
+              opacity-75
+            "
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171817] via-[#171817]/30 to-transparent" />
+          <div
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-t
+              from-[#171817]
+              via-[#171817]/25
+              to-transparent
+            "
+          />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#171817]/30 via-transparent to-[#171817]/20" />
+          <div
+            className="
+              absolute
+              inset-0
+              bg-gradient-to-r
+              from-[#171817]/30
+              via-transparent
+              to-[#171817]/20
+            "
+          />
+
         </motion.div>
+
+
+        {/* HERO CONTENT */}
 
         <motion.div
           initial="hidden"
@@ -179,23 +258,75 @@ const Lookbook = () => {
               },
             },
           }}
-          className="relative z-10 flex min-h-screen flex-col justify-end px-6 pb-8 pt-32 md:px-12 md:pb-12 lg:px-20"
+          className="
+            relative
+            z-10
+            flex
+            min-h-screen
+            flex-col
+            justify-end
+            px-6
+            pb-8
+            pt-32
+            md:px-12
+            md:pb-12
+            lg:px-20
+          "
         >
+
+          {/* META */}
 
           <motion.div
             variants={fadeUp}
-            className="mb-8 flex items-center justify-between border-b border-white/20 pb-5 text-[9px] uppercase tracking-[0.3em] text-white/50"
+            className="
+              mb-8
+              flex
+              items-center
+              justify-between
+              border-b
+              border-white/20
+              pb-5
+              text-[9px]
+              uppercase
+              tracking-[0.3em]
+              text-white/50
+            "
           >
-            <span>VEYR / Lookbook</span>
 
-            <span>SS26 / Paris</span>
+            <span>
+              VEYR / Lookbook
+            </span>
+
+            <span>
+              SS26 / Paris
+            </span>
+
           </motion.div>
 
-          <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
+
+          <div
+            className="
+              flex
+              flex-col
+              justify-between
+              gap-10
+              md:flex-row
+              md:items-end
+            "
+          >
+
+            {/* TITLE */}
 
             <motion.h1
               variants={fadeUp}
-              className="text-[15vw] font-medium uppercase leading-[0.76] tracking-[-0.09em] md:text-[11vw]"
+              className="
+                text-[15vw]
+                font-medium
+                uppercase
+                leading-[0.76]
+                tracking-[-0.09em]
+                md:text-[11vw]
+              "
             >
               VEYR
               <br />
@@ -205,9 +336,21 @@ const Lookbook = () => {
               </span>
             </motion.h1>
 
+
+            {/* DESCRIPTION */}
+
             <motion.p
               variants={fadeUp}
-              className="max-w-sm pb-3 text-[9px] uppercase leading-6 tracking-[0.25em] text-white/50 md:text-right"
+              className="
+                max-w-sm
+                pb-3
+                text-[9px]
+                uppercase
+                leading-6
+                tracking-[0.25em]
+                text-white/50
+                md:text-right
+              "
             >
               The relationship between
               <br />
@@ -220,32 +363,72 @@ const Lookbook = () => {
 
         </motion.div>
 
-        <div className="absolute bottom-8 right-8 hidden items-center gap-4 text-[8px] uppercase tracking-[0.3em] text-white/40 md:flex">
 
-          <span>Scroll</span>
+        {/* SCROLL */}
+
+        <div
+          className="
+            absolute
+            bottom-8
+            right-8
+            hidden
+            items-center
+            gap-4
+            text-[8px]
+            uppercase
+            tracking-[0.3em]
+            text-white/40
+            md:flex
+          "
+        >
+
+          <span>
+            Scroll
+          </span>
 
           <motion.span
             animate={{
-              scaleX: [1, 0.35, 1],
+              scaleX: [
+                1,
+                0.35,
+                1,
+              ],
             }}
             transition={{
               duration: 1.8,
               repeat: Infinity,
             }}
-            className="h-px w-12 origin-left bg-white/40"
+            className="
+              h-px
+              w-12
+              origin-left
+              bg-white/40
+            "
           />
 
         </div>
 
       </section>
 
+
       {/* =====================================================
-          CHAPTER 01
+          CHAPTER 01 — FORM
       ===================================================== */}
 
-      <section className="overflow-hidden px-6 py-28 md:px-12 md:py-40 lg:px-20">
+      <section
+        className="
+          overflow-hidden
+          px-6
+          py-28
+          md:px-12
+          md:py-40
+          lg:px-20
+        "
+      >
 
         <div className="mx-auto max-w-[1600px]">
+
+          {/* HEADER */}
 
           <motion.div
             initial="hidden"
@@ -255,10 +438,27 @@ const Lookbook = () => {
               amount: 0.25,
             }}
             variants={fadeUp}
-            className="mb-16 flex items-end justify-between border-b border-[#171817]/20 pb-5"
+            className="
+              mb-16
+              flex
+              items-end
+              justify-between
+              border-b
+              border-[#171817]/20
+              pb-5
+            "
           >
 
-            <h2 className="text-6xl font-medium uppercase leading-none tracking-[-0.07em] md:text-8xl">
+            <h2
+              className="
+                text-6xl
+                font-medium
+                uppercase
+                leading-none
+                tracking-[-0.07em]
+                md:text-8xl
+              "
+            >
 
               <span className="mr-4 text-[#171817]/25">
                 01 /
@@ -268,13 +468,35 @@ const Lookbook = () => {
 
             </h2>
 
-            <span className="hidden text-[8px] uppercase tracking-[0.3em] text-[#171817]/35 md:block">
+
+            <span
+              className="
+                hidden
+                text-[8px]
+                uppercase
+                tracking-[0.3em]
+                text-[#171817]/35
+                md:block
+              "
+            >
               Structure / Silhouette
             </span>
 
           </motion.div>
 
-          <div className="flex gap-8 overflow-x-auto pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+          {/* LOOKS */}
+
+          <div
+            className="
+              flex
+              gap-8
+              overflow-x-auto
+              pb-8
+              [scrollbar-width:none]
+              [&::-webkit-scrollbar]:hidden
+            "
+          >
 
             {/* LOOK 01 */}
 
@@ -285,17 +507,38 @@ const Lookbook = () => {
                 once: true,
                 amount: 0.2,
               }}
-              className="w-[78vw] shrink-0 md:w-[48vw]"
+              className="
+                w-[78vw]
+                shrink-0
+                md:w-[48vw]
+              "
             >
 
               <EditorialImage
                 src={images.look01}
                 alt="VEYR Look 01"
-                className="h-[70vh] md:h-[78vh]"
-                position="object-center"
+                className="
+                  h-[70vh]
+                  min-h-[500px]
+                  md:h-[78vh]
+                  md:min-h-[620px]
+                "
               />
 
-              <div className="mt-5 flex justify-between border-b border-[#171817]/20 pb-4 text-[8px] uppercase tracking-[0.25em] text-[#171817]/55">
+              <div
+                className="
+                  mt-5
+                  flex
+                  justify-between
+                  border-b
+                  border-[#171817]/20
+                  pb-4
+                  text-[8px]
+                  uppercase
+                  tracking-[0.25em]
+                  text-[#171817]/55
+                "
+              >
 
                 <span>
                   Look 01
@@ -309,6 +552,7 @@ const Lookbook = () => {
 
             </motion.article>
 
+
             {/* LOOK 02 */}
 
             <motion.article
@@ -321,17 +565,38 @@ const Lookbook = () => {
               transition={{
                 delay: 0.15,
               }}
-              className="w-[78vw] shrink-0 md:w-[48vw]"
+              className="
+                w-[78vw]
+                shrink-0
+                md:w-[48vw]
+              "
             >
 
               <EditorialImage
                 src={images.look02}
                 alt="VEYR Look 02"
-                className="h-[70vh] md:h-[78vh]"
-                position="object-center"
+                className="
+                  h-[70vh]
+                  min-h-[500px]
+                  md:h-[78vh]
+                  md:min-h-[620px]
+                "
               />
 
-              <div className="mt-5 flex justify-between border-b border-[#171817]/20 pb-4 text-[8px] uppercase tracking-[0.25em] text-[#171817]/55">
+              <div
+                className="
+                  mt-5
+                  flex
+                  justify-between
+                  border-b
+                  border-[#171817]/20
+                  pb-4
+                  text-[8px]
+                  uppercase
+                  tracking-[0.25em]
+                  text-[#171817]/55
+                "
+              >
 
                 <span>
                   Look 02
@@ -351,13 +616,26 @@ const Lookbook = () => {
 
       </section>
 
+
       {/* =====================================================
-          CHAPTER 02
+          CHAPTER 02 — MOVEMENT
       ===================================================== */}
 
-      <section className="bg-[#171817] px-6 py-28 text-[#e9e5dc] md:px-12 md:py-40 lg:px-20">
+      <section
+        className="
+          bg-[#171817]
+          px-6
+          py-28
+          text-[#e9e5dc]
+          md:px-12
+          md:py-40
+          lg:px-20
+        "
+      >
 
         <div className="mx-auto max-w-[1400px]">
+
+          {/* HEADER */}
 
           <motion.div
             initial="hidden"
@@ -367,12 +645,32 @@ const Lookbook = () => {
               amount: 0.25,
             }}
             variants={fadeUp}
-            className="mb-24 border-b border-white/15 pb-6"
+            className="
+              mb-24
+              border-b
+              border-white/15
+              pb-6
+            "
           >
 
-            <div className="flex items-end justify-between">
+            <div
+              className="
+                flex
+                items-end
+                justify-between
+              "
+            >
 
-              <h2 className="text-6xl font-medium uppercase leading-none tracking-[-0.07em] md:text-8xl">
+              <h2
+                className="
+                  text-6xl
+                  font-medium
+                  uppercase
+                  leading-none
+                  tracking-[-0.07em]
+                  md:text-8xl
+                "
+              >
 
                 <span className="mr-4 text-white/25">
                   02 /
@@ -382,18 +680,40 @@ const Lookbook = () => {
 
               </h2>
 
-              <span className="hidden text-[8px] uppercase tracking-[0.3em] text-white/30 md:block">
+
+              <span
+                className="
+                  hidden
+                  text-[8px]
+                  uppercase
+                  tracking-[0.3em]
+                  text-white/30
+                  md:block
+                "
+              >
                 Motion / Tension
               </span>
 
             </div>
 
-            <p className="mt-8 max-w-xl text-sm leading-7 text-white/40">
+
+            <p
+              className="
+                mt-8
+                max-w-xl
+                text-sm
+                leading-7
+                text-white/40
+              "
+            >
               Static environments challenged by kinetic energy.
-              The tension between the garment and the city.
+              The tension between the model and the city.
             </p>
 
           </motion.div>
+
+
+          {/* MODEL GRID */}
 
           <div className="grid gap-20 md:grid-cols-12">
 
@@ -416,17 +736,35 @@ const Lookbook = () => {
                 duration: 1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="md:col-span-5 md:col-start-2"
+              className="
+                md:col-span-5
+                md:col-start-2
+              "
             >
 
               <EditorialImage
                 src={images.look03}
                 alt="VEYR Look 03"
-                className="aspect-[3/4]"
-                position="object-center"
+                className="
+                  h-[650px]
+                  md:h-[780px]
+                "
               />
 
-              <div className="mt-5 flex justify-between border-b border-white/15 pb-4 text-[8px] uppercase tracking-[0.25em] text-white/40">
+              <div
+                className="
+                  mt-5
+                  flex
+                  justify-between
+                  border-b
+                  border-white/15
+                  pb-4
+                  text-[8px]
+                  uppercase
+                  tracking-[0.25em]
+                  text-white/40
+                "
+              >
 
                 <span>
                   Look 03
@@ -439,6 +777,7 @@ const Lookbook = () => {
               </div>
 
             </motion.article>
+
 
             {/* LOOK 04 */}
 
@@ -460,17 +799,36 @@ const Lookbook = () => {
                 delay: 0.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="md:col-span-5 md:col-start-8 md:mt-48"
+              className="
+                md:col-span-5
+                md:col-start-8
+                md:mt-48
+              "
             >
 
               <EditorialImage
                 src={images.look04}
                 alt="VEYR Look 04"
-                className="aspect-[3/4]"
-                position="object-center"
+                className="
+                  h-[650px]
+                  md:h-[780px]
+                "
               />
 
-              <div className="mt-5 flex justify-between border-b border-white/15 pb-4 text-[8px] uppercase tracking-[0.25em] text-white/40">
+              <div
+                className="
+                  mt-5
+                  flex
+                  justify-between
+                  border-b
+                  border-white/15
+                  pb-4
+                  text-[8px]
+                  uppercase
+                  tracking-[0.25em]
+                  text-white/40
+                "
+              >
 
                 <span>
                   Look 04
@@ -490,13 +848,25 @@ const Lookbook = () => {
 
       </section>
 
+
       {/* =====================================================
-          CHAPTER 03
+          CHAPTER 03 — AFTER DARK
       ===================================================== */}
 
-      <section className="overflow-hidden px-6 py-28 md:px-12 md:py-40 lg:px-20">
+      <section
+        className="
+          overflow-hidden
+          px-6
+          py-28
+          md:px-12
+          md:py-40
+          lg:px-20
+        "
+      >
 
         <div className="mx-auto max-w-[1600px]">
+
+          {/* HEADER */}
 
           <motion.div
             initial="hidden"
@@ -505,10 +875,24 @@ const Lookbook = () => {
               once: true,
             }}
             variants={fadeUp}
-            className="mb-16 border-b border-[#171817]/20 pb-6"
+            className="
+              mb-16
+              border-b
+              border-[#171817]/20
+              pb-6
+            "
           >
 
-            <h2 className="text-6xl font-medium uppercase leading-none tracking-[-0.07em] md:text-8xl">
+            <h2
+              className="
+                text-6xl
+                font-medium
+                uppercase
+                leading-none
+                tracking-[-0.07em]
+                md:text-8xl
+              "
+            >
 
               <span className="mr-4 text-[#171817]/25">
                 03 /
@@ -518,13 +902,32 @@ const Lookbook = () => {
 
             </h2>
 
-            <p className="mt-6 text-[8px] uppercase tracking-[0.3em] text-[#171817]/40">
+
+            <p
+              className="
+                mt-6
+                text-[8px]
+                uppercase
+                tracking-[0.3em]
+                text-[#171817]/40
+              "
+            >
               Synthetic light / shadow play
             </p>
 
           </motion.div>
 
-          <div className="flex gap-8 overflow-x-auto pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+          <div
+            className="
+              flex
+              gap-8
+              overflow-x-auto
+              pb-8
+              [scrollbar-width:none]
+              [&::-webkit-scrollbar]:hidden
+            "
+          >
 
             {/* IMAGE */}
 
@@ -535,17 +938,26 @@ const Lookbook = () => {
                 once: true,
                 amount: 0.2,
               }}
-              className="w-[80vw] shrink-0 md:w-[55vw]"
+              className="
+                w-[80vw]
+                shrink-0
+                md:w-[55vw]
+              "
             >
 
               <EditorialImage
                 src={images.afterDark}
                 alt="VEYR After Dark editorial"
-                className="h-[70vh] md:h-[78vh]"
-                position="object-center"
+                className="
+                  h-[70vh]
+                  min-h-[500px]
+                  md:h-[78vh]
+                  md:min-h-[620px]
+                "
               />
 
             </motion.article>
+
 
             {/* CTA */}
 
@@ -566,14 +978,44 @@ const Lookbook = () => {
                 duration: 1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="flex w-[80vw] shrink-0 flex-col items-center justify-center bg-[#171817] px-8 text-center text-[#e9e5dc] md:w-[45vw]"
+              className="
+                flex
+                w-[80vw]
+                shrink-0
+                flex-col
+                items-center
+                justify-center
+                bg-[#171817]
+                px-8
+                text-center
+                text-[#e9e5dc]
+                md:w-[45vw]
+              "
             >
 
-              <p className="mb-8 text-[8px] uppercase tracking-[0.35em] text-[#d7e85b]">
+              <p
+                className="
+                  mb-8
+                  text-[8px]
+                  uppercase
+                  tracking-[0.35em]
+                  text-[#d7e85b]
+                "
+              >
                 VEYR / SS26
               </p>
 
-              <h3 className="text-[12vw] font-medium uppercase leading-[0.78] tracking-[-0.08em] md:text-[7vw]">
+
+              <h3
+                className="
+                  text-[12vw]
+                  font-medium
+                  uppercase
+                  leading-[0.78]
+                  tracking-[-0.08em]
+                  md:text-[7vw]
+                "
+              >
                 View
                 <br />
                 Full
@@ -581,9 +1023,28 @@ const Lookbook = () => {
                 Collection
               </h3>
 
+
               <Link
                 to="/collection"
-                className="group mt-12 flex items-center gap-6 border border-white/25 px-8 py-4 text-[8px] uppercase tracking-[0.3em] transition-all duration-500 hover:border-[#d7e85b] hover:bg-[#d7e85b] hover:text-[#171817]"
+                className="
+                  group
+                  mt-12
+                  flex
+                  items-center
+                  gap-6
+                  border
+                  border-white/25
+                  px-8
+                  py-4
+                  text-[8px]
+                  uppercase
+                  tracking-[0.3em]
+                  transition-all
+                  duration-500
+                  hover:border-[#d7e85b]
+                  hover:bg-[#d7e85b]
+                  hover:text-[#171817]
+                "
               >
 
                 <span>
